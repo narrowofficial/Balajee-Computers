@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Balajee Computers - Saharsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f3f6;
+      --white: #ffffff;
+      --primary-blue: #2874f0;
+      --primary-red: #b91c1c;
+      --dark-red: #7f1d1d;
+      --deep-blue: #0f2a5c;
+      --ticker-yellow: #facc15;
+      --gold: #fbbf24;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e5e7eb;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 62px;
+      overflow-x: clip;
+      box-shadow: 0 0 30px rgba(0,0,0,0.12);
+    }
+    .app-shell.standalone-mode {
+      padding-bottom: 0;
+      background: #faf6ee;
+    }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active {
+      display: block;
+      animation: pageFadeReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageFadeReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Initial Load & Scroll Reveal */
+    .reveal-on-load {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: smoothRevealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    @keyframes smoothRevealUp { to { opacity: 1; transform: translateY(0); } }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: letterRevealAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes letterRevealAnim { to { opacity: 1; transform: translateY(0); } }
+
+    /* STICKY TOP */
+    .sticky-top-group {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+    .hide-chrome { display: none !important; }
+
+    .ticker-bar {
+      background: linear-gradient(90deg, #7f1d1d, #b91c1c, #1d4ed8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      height: 36px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .ticker-badge {
+      background: var(--ticker-yellow);
+      color: #111827;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      margin: 0 8px;
+      border-radius: 4px;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .ticker-track-wrapper { flex: 1; overflow: hidden; display: flex; align-items: center; }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: scrollLeftToRight 22s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding-right: 28px;
+    }
+    .ticker-dot { width: 6px; height: 6px; background: var(--ticker-yellow); transform: rotate(45deg); margin-right: 28px; flex-shrink: 0; }
+    @keyframes scrollLeftToRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+
+    .logo-header {
+      background: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ececec;
+      gap: 10px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 1; min-width: 0; cursor: pointer; }
+    .brand-logo-img { height: 44px; width: 44px; object-fit: contain; flex-shrink: 0; }
+    .brand-text-wrap { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub-row { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
+    .thin-black-line { height: 1px; background-color: #111827; width: 28px; flex-shrink: 0; }
+    .brand-sub { font-size: 8.5px; font-weight: 700; letter-spacing: 1.6px; color: #111827; text-transform: uppercase; white-space: nowrap; }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border);
+      background: #f9fafb; display: flex; align-items: center; justify-content: center;
+      color: var(--text-dark); cursor: pointer; flex-shrink: 0;
+    }
+    .icon-btn svg { width: 19px; height: 19px; }
+
+    /* PARTY SEARCH SECTION */
+    .top-party-section {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 12px 18px;
+      background: linear-gradient(135deg, #1a0b2e 0%, #3b0764 45%, #1e1b4b 100%);
+    }
+    .disco-lights-bar {
+      position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+      display: flex; align-items: flex-start; pointer-events: none; z-index: 1;
+      animation: discoMoveLeftToRight 5.5s linear infinite;
+    }
+    .disco-lights-group { width: 50%; height: 100%; display: flex; justify-content: space-around; align-items: flex-start; }
+    .disco-unit { position: relative; width: 28px; height: 100%; display: flex; flex-direction: column; align-items: center; }
+    .disco-bulb { width: 18px; height: 10px; border-radius: 0 0 10px 10px; z-index: 2; animation: bulbPulse 0.9s ease-in-out infinite alternate; }
+    .disco-cone {
+      position: absolute; top: 6px; width: 110px; height: 165px;
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      filter: blur(5px); opacity: 0.72; transform-origin: top center;
+      animation: coneSway 1.6s ease-in-out infinite alternate;
+    }
+    .l-pink .disco-bulb { background: #ff2e93; box-shadow: 0 0 12px #ff2e93, 0 0 24px #ff2e93; }
+    .l-pink .disco-cone { background: linear-gradient(180deg, rgba(255,46,147,0.85) 0%, rgba(255,46,147,0.18) 70%, transparent 100%); }
+    .l-yellow .disco-bulb { background: #facc15; box-shadow: 0 0 12px #facc15, 0 0 24px #facc15; }
+    .l-yellow .disco-cone { background: linear-gradient(180deg, rgba(250,204,21,0.85) 0%, rgba(250,204,21,0.18) 70%, transparent 100%); }
+    .l-cyan .disco-bulb { background: #00e5ff; box-shadow: 0 0 12px #00e5ff, 0 0 24px #00e5ff; }
+    .l-cyan .disco-cone { background: linear-gradient(180deg, rgba(0,229,255,0.85) 0%, rgba(0,229,255,0.18) 70%, transparent 100%); }
+    .l-green .disco-bulb { background: #4ade80; box-shadow: 0 0 12px #4ade80, 0 0 24px #4ade80; }
+    .l-green .disco-cone { background: linear-gradient(180deg, rgba(74,222,128,0.85) 0%, rgba(74,222,128,0.18) 70%, transparent 100%); }
+    @keyframes discoMoveLeftToRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+    @keyframes bulbPulse { 0% { filter: brightness(0.95); } 100% { filter: brightness(1.45); } }
+    @keyframes coneSway { 0% { transform: rotate(-12deg); } 100% { transform: rotate(12deg); } }
+
+    .flying-balloons-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+    .fly-balloon {
+      position: absolute; bottom: -45px; width: 22px; height: 27px; border-radius: 50% 50% 47% 47%;
+      animation: flyBalloonUp linear infinite;
+      box-shadow: inset -3px -4px 6px rgba(0,0,0,0.22), inset 3px 3px 6px rgba(255,255,255,0.55);
+    }
+    .fly-balloon::after { content: ''; position: absolute; bottom: -10px; left: 50%; width: 1px; height: 11px; background: rgba(255,255,255,0.7); transform: translateX(-50%); }
+    .fb1 { left: 5%; background: radial-gradient(circle at 35% 30%, #ff6b6b, #dc2626); animation-duration: 5.2s; }
+    .fb2 { left: 18%; background: radial-gradient(circle at 35% 30%, #fef08a, #eab308); animation-duration: 6.1s; animation-delay: -1.8s; width: 19px; height: 24px; }
+    .fb3 { left: 33%; background: radial-gradient(circle at 35% 30%, #60a5fa, #2563eb); animation-duration: 5.6s; animation-delay: -3.2s; }
+    .fb4 { left: 50%; background: radial-gradient(circle at 35% 30%, #f472b6, #db2777); animation-duration: 6.4s; animation-delay: -0.9s; width: 20px; height: 25px; }
+    .fb5 { left: 68%; background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a); animation-duration: 5.4s; animation-delay: -2.6s; }
+    .fb6 { left: 82%; background: radial-gradient(circle at 35% 30%, #c084fc, #9333ea); animation-duration: 6.0s; animation-delay: -4.1s; width: 18px; height: 23px; }
+    .fb7 { left: 92%; background: radial-gradient(circle at 35% 30%, #fb923c, #ea580c); animation-duration: 5.8s; animation-delay: -1.3s; }
+    @keyframes flyBalloonUp {
+      0% { transform: translateY(0) translateX(0) rotate(-6deg); opacity: 0; }
+      15% { opacity: 0.92; }
+      50% { transform: translateY(-75px) translateX(7px) rotate(6deg); }
+      88% { opacity: 0.9; }
+      100% { transform: translateY(-170px) translateX(-5px) rotate(-5deg); opacity: 0; }
+    }
+
+    .party-content { position: relative; z-index: 3; }
+    .location-row { display: flex; align-items: center; margin-bottom: 10px; }
+    .location-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(8px);
+      padding: 6px 12px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .location-pill svg { width: 14px; height: 14px; }
+    .search-box {
+      width: 100%; background: rgba(255, 255, 255, 0.96); border-radius: 12px; height: 44px;
+      display: flex; align-items: center; padding: 0 12px; gap: 8px;
+      border: 2px solid #93c5fd; box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+    .search-box svg { width: 19px; height: 19px; color: #6b7280; flex-shrink: 0; }
+    .search-box input { border: none; outline: none; width: 100%; font-size: 13.5px; font-family: inherit; color: var(--text-dark); background: transparent; }
+
+    /* BALLOON STRIP (RIGHT -> LEFT) */
+    .balloon-strip-bar {
+      position: relative; height: 44px;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+      border-bottom: 1px solid #f1f5f9; overflow: hidden; display: flex; align-items: center;
+    }
+    .balloon-track { display: flex; align-items: center; white-space: nowrap; will-change: transform; animation: balloonsRightToLeft 14s linear infinite; }
+    .balloon-set { display: flex; align-items: center; gap: 22px; padding-right: 22px; }
+    .t-balloon {
+      position: relative; width: 24px; height: 30px; border-radius: 50% 50% 47% 47%;
+      flex-shrink: 0; margin-bottom: 6px; animation: balloonBob 2.2s ease-in-out infinite alternate;
+      box-shadow: inset -4px -5px 8px rgba(0,0,0,0.22), inset 4px 4px 7px rgba(255,255,255,0.55), 0 3px 6px rgba(0,0,0,0.14);
+    }
+    .t-balloon::before { content: ''; position: absolute; top: 5px; left: 5px; width: 6px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.55); transform: rotate(22deg); }
+    .t-balloon::after { content: ''; position: absolute; bottom: -9px; left: 50%; width: 1px; height: 10px; background: rgba(55,65,81,0.55); transform: translateX(-50%); }
+    .tb-red { background: repeating-linear-gradient(45deg, rgba(255,255,255,0.18) 0 3px, transparent 3px 7px), radial-gradient(circle at 35% 30%, #ff6b6b, #dc2626 70%, #7f1d1d); }
+    .tb-blue { background: radial-gradient(circle, rgba(255,255,255,0.38) 1.5px, transparent 2px) 0 0 / 7px 7px, radial-gradient(circle at 35% 30%, #60a5fa, #2563eb 70%, #1e3a8a); animation-delay: -0.4s; }
+    .tb-gold { background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.25) 0 2px, transparent 2px 6px), radial-gradient(circle at 35% 30%, #fef08a, #eab308 70%, #a16207); animation-delay: -0.8s; }
+    .tb-pink { background: radial-gradient(circle, rgba(255,255,255,0.35) 1.4px, transparent 2px) 3px 3px / 8px 8px, radial-gradient(circle at 35% 30%, #f472b6, #db2777 70%, #831843); animation-delay: -1.2s; }
+    .tb-green { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 6px), radial-gradient(circle at 35% 30%, #4ade80, #16a34a 70%, #14532d); animation-delay: -0.6s; }
+    .tb-purple { background: radial-gradient(circle, rgba(255,255,255,0.32) 1.5px, transparent 2px) 0 0 / 7px 7px, radial-gradient(circle at 35% 30%, #c084fc, #9333ea 70%, #581c87); animation-delay: -1s; }
+    @keyframes balloonsRightToLeft { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    @keyframes balloonBob { 0% { transform: translateY(-2px) rotate(-5deg); } 100% { transform: translateY(3px) rotate(5deg); } }
+
+    /* CATEGORY STRIP */
+    .categories-strip {
+      background: #fff; overflow-x: auto; padding: 12px 10px 8px;
+      border-bottom: 1px solid #f0f0f0; scrollbar-width: none; display: flex;
+      -webkit-overflow-scrolling: touch; position: relative;
+    }
+    .categories-strip::-webkit-scrollbar { display: none; }
+    .categories-group { display: flex; gap: 14px; padding-right: 14px; flex-shrink: 0; }
+    .cat-item {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      min-width: 66px; cursor: pointer; position: relative; padding-bottom: 6px;
+      color: #4b5563; text-align: center; flex-shrink: 0;
+    }
+    .cat-item.active { color: var(--primary-red); font-weight: 700; }
+    .cat-item.active::after {
+      content: ''; position: absolute; bottom: 0; left: 12%; right: 12%; height: 3px;
+      background: linear-gradient(90deg, var(--primary-red), var(--primary-blue));
+      border-radius: 4px 4px 0 0;
+    }
+    .cat-icon-box {
+      width: 42px; height: 42px; border-radius: 13px; background: #f3f4f6;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .categories-strip.gold-sweep-10s .cat-icon-box::after {
+      content: ''; position: absolute; top: 0; left: -140%; width: 90%; height: 100%;
+      background: linear-gradient(115deg, rgba(251,191,36,0) 0%, rgba(251,191,36,0.5) 45%, rgba(254,240,138,0.95) 52%, rgba(251,191,36,0) 100%);
+      transform: skewX(-22deg); pointer-events: none; animation: catGoldSweep 2s ease-in-out infinite;
+      transition: opacity 0.8s ease;
+    }
+    .categories-strip.gold-sweep-done .cat-icon-box::after { opacity: 0; animation: none; }
+    @keyframes catGoldSweep { 0% { left: -140%; } 65%, 100% { left: 165%; } }
+    .cat-item.active .cat-icon-box { background: #fee2e2; color: var(--primary-red); }
+    .cat-icon-box svg { width: 22px; height: 22px; position: relative; z-index: 1; }
+    .cat-label { font-size: 11px; font-weight: 600; white-space: nowrap; }
+
+    /* GOLDEN BORDER + FULL-RECTANGLE GOLDEN SWEEP SHINE */
+    @property --gold-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    .gold-border-runner {
+      position: relative; border-radius: 16px; padding: 2.5px;
+      background: conic-gradient(from var(--gold-angle), rgba(245,158,11,0.18) 0deg, rgba(245,158,11,0.18) 280deg, #fde68a 320deg, #f59e0b 345deg, #ffffff 356deg, rgba(245,158,11,0.18) 360deg);
+      animation: rotateGoldBorder 3.2s linear infinite;
+      box-shadow: 0 4px 18px rgba(245,158,11,0.28);
+    }
+    .gold-border-runner.deals-runner { border-radius: 20px; animation-duration: 3.8s; }
+    @keyframes rotateGoldBorder { to { --gold-angle: 360deg; } }
+
+    @keyframes goldRectSweep {
+      0% { left: -130%; }
+      60%, 100% { left: 165%; }
+    }
+
+    /* HERO BANNER */
+    .banner-section { background: #fff; padding: 12px; }
+    .banner-viewport { overflow: hidden; border-radius: 13.5px; background: #fff; position: relative; }
+    .banner-viewport::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 70%; height: 100%;
+      background: linear-gradient(115deg, rgba(251,191,36,0) 0%, rgba(251,191,36,0.42) 45%, rgba(254,240,138,0.88) 52%, rgba(251,191,36,0) 100%);
+      transform: skewX(-22deg); pointer-events: none; z-index: 4; animation: goldRectSweep 3.4s ease-in-out infinite;
+    }
+    .banner-slides { display: flex; transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .banner-slide { min-width: 100%; height: 166px; padding: 16px; display: flex; align-items: center; justify-content: space-between; color: #0f172a; }
+    .slide-1 { background: linear-gradient(125deg, #fecaca 0%, #bfdbfe 100%); }
+    .slide-2 { background: linear-gradient(125deg, #fee2e2 0%, #fde68a 55%, #dbeafe 100%); }
+    .slide-3 { background: linear-gradient(125deg, #dbeafe 0%, #fecdd3 100%); }
+    .slide-text { max-width: 60%; }
+    .slide-badge { display: inline-block; background: var(--primary-red); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; text-transform: uppercase; }
+    .slide-title { font-size: 18px; font-weight: 800; line-height: 1.15; margin-bottom: 4px; }
+    .slide-sub { font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 10px; }
+    .slide-cta { display: inline-block; background: var(--deep-blue); color: #fff; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: none; cursor: pointer; }
+    .slide-img { width: 116px; height: 124px; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.16); }
+    .banner-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .dot { width: 8px; height: 5px; border-radius: 4px; background: #d1d5db; transition: width 0.25s ease; }
+    .dot.active { width: 22px; background: var(--primary-red); }
+
+    /* TOP DEALS */
+    .highlight-section { padding: 12px; }
+    .highlight-card { background: linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #1d4ed8 100%); border-radius: 17.5px; padding: 16px 12px 14px; position: relative; overflow: hidden; }
+    .highlight-card::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 72%; height: 100%;
+      background: linear-gradient(115deg, rgba(251,191,36,0) 0%, rgba(251,191,36,0.42) 45%, rgba(254,240,138,0.88) 52%, rgba(251,191,36,0) 100%);
+      transform: skewX(-22deg); pointer-events: none; z-index: 4; animation: goldRectSweep 3.8s ease-in-out infinite 0.9s;
+    }
+    .highlight-title { color: #fff; font-size: 16px; font-weight: 800; margin-bottom: 12px; padding: 0 4px; position: relative; z-index: 2; }
+    .highlight-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; position: relative; z-index: 2; }
+    .highlight-scroll::-webkit-scrollbar { display: none; }
+    .mini-prod-card {
+      min-width: 132px; background: #fff; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08); cursor: pointer; position: relative;
+    }
+    .mini-prod-card::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 70%; height: 100%;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-20deg); pointer-events: none; animation: fullCardWhiteShine 3.6s ease-in-out infinite;
+    }
+    .mini-prod-img-wrap { position: relative; height: 112px; background: #f9fafb; }
+    .mini-prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .discount-tag { position: absolute; top: 6px; left: 6px; background: var(--primary-blue); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+    .mini-prod-info { padding: 8px; }
+    .mini-prod-name { font-size: 11.5px; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-prod-price { font-size: 13px; font-weight: 800; color: #111827; margin-top: 2px; }
+
+    /* MARQUEE */
+    .deals-marquee-bar {
+      width: 100%; background: linear-gradient(90deg, #0f2a5c, #b91c1c, #7f1d1d); color: #fef08a;
+      height: 36px; margin: 2px 0 12px; overflow: hidden; display: flex; align-items: center;
+    }
+    .deals-marquee-track { display: flex; align-items: center; white-space: nowrap; animation: scrollRightToLeft 15s linear infinite; }
+    .deals-marquee-item { font-size: 12.5px; font-weight: 700; padding-right: 28px; }
+    @keyframes scrollRightToLeft { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+    /* SECTION & GRID */
+    .grid-section { padding: 8px 12px 18px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .section-head h2 { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .view-all-btn { font-size: 12px; font-weight: 800; color: var(--primary-red); background: none; border: none; cursor: pointer; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .auto-cat-row {
+      display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .auto-cat-row::-webkit-scrollbar { display: none; }
+    .auto-cat-row .prod-card { min-width: 158px; max-width: 158px; flex-shrink: 0; }
+
+    .prod-card {
+      background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; position: relative; cursor: pointer;
+    }
+    .prod-card::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 75%; height: 100%;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.48) 48%, rgba(255,255,255,0.78) 52%, rgba(255,255,255,0) 100%);
+      transform: skewX(-20deg); pointer-events: none; z-index: 5; animation: fullCardWhiteShine 3.6s ease-in-out infinite;
+    }
+    .prod-card:nth-child(even)::after { animation-delay: 1.3s; }
+    @keyframes fullCardWhiteShine { 0% { left: -130%; } 55%, 100% { left: 160%; } }
+
+    .prod-img-box { position: relative; height: 142px; background: #f3f4f6; overflow: hidden; }
+    .prod-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-body { padding: 10px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 2; }
+
+    .bubble-text { display: inline-block; animation: bubbleBounce 2.6s ease-in-out infinite; transform-origin: left center; }
+    @keyframes bubbleBounce {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(0.93); }
+      55% { transform: scale(1.06); }
+      75% { transform: scale(0.98); }
+    }
+
+    .prod-cat { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
+    .prod-title { font-size: 13px; font-weight: 600; color: var(--text-dark); line-height: 1.3; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+    .price-now { font-size: 15px; font-weight: 800; color: #111827; }
+    .price-old { font-size: 11px; color: #16a34a; font-weight: 700; }
+
+    .add-cart-btn {
+      margin-top: auto; width: 100%; padding: 8px; border: 1px solid #eab308; border-radius: 8px;
+      background: #facc15; color: #000000; font-size: 12px; font-weight: 800; cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .add-cart-btn::after {
+      content: ''; position: absolute; top: 0; left: -110%; width: 65%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.85), transparent);
+      transform: skewX(-22deg); animation: btnWhiteShine 2.4s ease-in-out infinite;
+    }
+    @keyframes btnWhiteShine { 0% { left: -110%; } 60%, 100% { left: 165%; } }
+
+    /* DEDICATED CATEGORY HERO PAGE (Marriage Garden Style + Disco Lights & Balloons) */
+    .cat-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2b0610 0%, #5c0d1c 48%, #1e1b4b 100%);
+      color: #fff;
+      padding: 26px 16px 24px;
+    }
+    .cat-hero-content { position: relative; z-index: 4; }
+    .cat-breadcrumb {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+    .cat-breadcrumb button {
+      background: none; border: none; color: #93c5fd; font-size: 11px;
+      font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer;
+    }
+    .cat-hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px; font-weight: 800; line-height: 1.1; color: #fff;
+    }
+    .cat-hero-line {
+      width: 44px; height: 3px; background: #93c5fd;
+      border-radius: 3px; margin: 10px 0 12px;
+    }
+    .cat-hero-sub {
+      font-size: 14px; color: rgba(255,255,255,0.92);
+      margin-bottom: 16px; line-height: 1.45;
+    }
+    /* 4 Highlights WITHOUT bg rectangle */
+    .cat-hero-meta {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px;
+      font-size: 13px; font-weight: 700; color: #fff;
+    }
+    .cat-hero-meta-item {
+      display: flex; align-items: center; gap: 7px;
+      background: transparent; border: none; padding: 2px 0;
+    }
+    .cat-hero-meta-item svg { width: 16px; height: 16px; color: #93c5fd; flex-shrink: 0; }
+
+    .cat-page-toolbar {
+      background: #fff; padding: 14px 14px 12px; border-bottom: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .cat-page-explore-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 23px;
+      font-weight: 800;
+      color: #60a5fa;
+      letter-spacing: 0.3px;
+    }
+    .back-arrow-link {
+      background: transparent;
+      border: none;
+      color: #0f2a5c;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px 0;
+      flex-shrink: 0;
+    }
+    .back-arrow-link svg { width: 17px; height: 17px; }
+
+    .cat-empty-box {
+      grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+      background: #fff; border-radius: 14px; border: 1px dashed #cbd5e1;
+      color: #475569; font-size: 15px; font-weight: 700;
+    }
+
+    /* PRODUCT DETAIL PAGE */
+    .pdp-wrap { background: #fff; padding-bottom: 18px; }
+    .pdp-back-bar { padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e5e7eb; }
+    .pdp-img-stage { width: 100%; height: 290px; background: #f3f4f6; position: relative; overflow: hidden; }
+    .pdp-img-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .pdp-img-stage::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 70%; height: 100%;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-20deg); pointer-events: none; animation: fullCardWhiteShine 3.4s ease-in-out infinite;
+    }
+    .pdp-info { padding: 16px 14px; text-align: left; }
+    .pdp-cat-stylish {
+      font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+      font-size: 17px; font-weight: 800; color: #0f172a; letter-spacing: 0.4px;
+    }
+    .pdp-black-line { width: 44px; height: 2px; background: #000000; margin: 8px 0 12px; }
+    .pdp-title { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 4px; }
+    .pdp-model { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 12px; }
+    .pdp-functions-direct { text-align: left; margin-bottom: 16px; }
+    .pdp-functions-direct h3 { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #0f172a; margin-bottom: 4px; }
+    .pdp-functions-direct p { font-size: 14px; font-weight: 500; color: #1e293b; line-height: 1.55; white-space: pre-line; }
+    .pdp-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+    .pdp-price-now { font-size: 24px; font-weight: 800; color: #111827; }
+    .pdp-disc-pill { background: #16a34a; color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+    .pdp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pdp-btn-yellow {
+      padding: 13px 10px; border: 1px solid #eab308; border-radius: 10px;
+      background: #facc15; color: #000000; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; text-align: center; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .pdp-btn-yellow::after {
+      content: ''; position: absolute; top: 0; left: -110%; width: 65%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.85), transparent);
+      transform: skewX(-22deg); animation: btnWhiteShine 2.5s ease-in-out infinite;
+    }
+
+    /* STANDALONE FULL-PAGE ADMIN LOGIN */
+    .login-view-bg {
+      background: #faf6ee; min-height: 100vh; padding: 46px 22px 32px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .login-logo { width: 68px; height: 68px; object-fit: contain; margin-bottom: 10px; }
+    .login-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; color: #0f2a5c; letter-spacing: 0.4px; text-align: center; }
+    .login-sub-line { display: flex; align-items: center; gap: 8px; margin: 6px 0 24px; }
+    .login-sub-line span.bar { width: 42px; height: 1px; background: #d4a34a; }
+    .login-sub-line span.txt { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; color: #475569; text-transform: uppercase; }
+    .login-kicker { font-size: 11px; font-weight: 800; letter-spacing: 2.2px; color: #b45309; text-transform: uppercase; margin-bottom: 6px; }
+    .login-heading { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 800; color: #0f2a5c; margin-bottom: 6px; }
+    .login-desc { font-size: 14px; color: #475569; margin-bottom: 24px; text-align: center; }
+    .login-form { width: 100%; }
+    .login-label { display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .login-label span { color: #b91c1c; }
+    .login-input-wrap {
+      display: flex; align-items: center; background: #fff; border: 1.5px solid #e2e8f0;
+      border-radius: 12px; padding: 0 12px; height: 48px; margin-bottom: 16px; gap: 10px;
+    }
+    .login-input-wrap svg { width: 18px; height: 18px; color: #b45309; flex-shrink: 0; }
+    .login-input-wrap input { border: none; outline: none; width: 100%; font-size: 14px; background: transparent; color: #0f172a; }
+    .eye-toggle-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; color: #475569; padding: 4px; }
+    .eye-toggle-btn svg { width: 19px; height: 19px; color: #475569; }
+    .login-submit-btn {
+      width: 100%; height: 48px; border: none; border-radius: 12px;
+      background: #0f2a5c; color: #fff; font-size: 15px; font-weight: 800;
+      cursor: pointer; margin-top: 6px; box-shadow: 0 6px 16px rgba(15,42,92,0.22);
+    }
+    .login-back-link { margin-top: 22px; background: none; border: none; color: #7c2d12; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .login-error { color: #b91c1c; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; text-align: center; display: none; }
+
+    /* ADMIN PANEL */
+    .admin-panel { padding: 14px; background: #f1f5f9; min-height: 100vh; }
+    .admin-topbar { display: flex; justify-content: space-between; align-items: center; background: #0f2a5c; color: #fff; padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; }
+    .admin-topbar h2 { font-size: 15px; font-weight: 800; }
+    .admin-logout-btn { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .admin-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .admin-card h3 { font-size: 14.5px; font-weight: 800; color: #0f2a5c; margin-bottom: 10px; }
+    .admin-field { margin-bottom: 10px; }
+    .admin-field label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .admin-field input, .admin-field select, .admin-field textarea {
+      width: 100%; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 9px 10px;
+      font-size: 13px; font-family: inherit; outline: none; background: #fff;
+    }
+    .admin-save-btn {
+      width: 100%; border: none; border-radius: 10px; padding: 11px;
+      background: linear-gradient(90deg, #b91c1c, #0f2a5c); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .admin-row-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+    .admin-row-item:last-child { border-bottom: none; }
+    .admin-item-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .admin-item-thumb { width: 48px; height: 42px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #e2e8f0; }
+    .admin-item-name { font-size: 12.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-item-sub { font-size: 11px; color: #64748b; }
+    .admin-mini-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-edit { background: #2563eb; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-del { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    .slide-slot-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #f8fafc; }
+    .slide-slot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; font-weight: 800; color: #0f2a5c; }
+    .slide-slot-preview { width: 100%; height: 86px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #e2e8f0; }
+
+    /* FOOTER */
+    .site-footer {
+      background: linear-gradient(180deg, #7f1d1d 0%, #5c1414 48%, #0f2a5c 100%);
+      color: #f1f5f9; padding: 28px 18px 24px; margin-top: 8px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .footer-logo-circle { width: 50px; height: 50px; border-radius: 50%; background: #fff; padding: 4px; object-fit: contain; flex-shrink: 0; border: 2px solid #93c5fd; }
+    .footer-brand-name { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .footer-brand-sub-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .footer-thin-line { height: 1px; width: 24px; background: #93c5fd; }
+    .footer-brand-sub { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; color: #dbeafe; text-transform: uppercase; }
+    .footer-desc { font-size: 13px; line-height: 1.55; color: #e2e8f0; margin-bottom: 16px; }
+    .social-row { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .social-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(15,42,92,0.55); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; }
+    .social-circle svg { width: 18px; height: 18px; }
+    .footer-heading { font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: #93c5fd; text-transform: uppercase; margin-bottom: 12px; }
+    .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .footer-links-list a { color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+    .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; color: #f8fafc; }
+    .footer-contact-item svg { width: 17px; height: 17px; color: #93c5fd; flex-shrink: 0; margin-top: 2px; }
+    .footer-contact-item a { color: #f8fafc; text-decoration: none; }
+    .footer-divider { height: 1px; background: rgba(255,255,255,0.2); margin: 16px 0 18px; }
+    .admin-login-pill-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+    .admin-login-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 20px;
+      border-radius: 999px; border: 1px solid #f59e0b; background: rgba(255,255,255,0.08);
+      color: #fde68a; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .admin-login-pill svg { width: 15px; height: 15px; }
+    .footer-copy { text-align: center; font-size: 11.5px; color: #e2e8f0; line-height: 1.65; }
+    .narrow-credit { margin-top: 6px; font-size: 12px; font-weight: 600; color: #fff; }
+    .narrow-credit a { color: #93c5fd; font-weight: 800; text-decoration: underline; }
+
+    /* BOTTOM NAV */
+    .bottom-nav-rect {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+      height: 62px; background: #fff; border-top: 2px solid #dc2626;
+      display: flex; align-items: center; justify-content: space-around; z-index: 1000;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    }
+    .nav-tab {
+      flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; color: #475569; font-size: 11px; font-weight: 600; position: relative;
+      background: none; border: none; text-decoration: none; cursor: pointer;
+    }
+    .nav-tab svg { width: 22px; height: 22px; }
+    .nav-tab.active { color: var(--primary-red); }
+    .cart-badge {
+      position: absolute; top: 6px; right: calc(50% - 20px); background: var(--primary-blue); color: #fff;
+      font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid #fff;
+    }
+
+    .toast {
+      position: fixed; top: 96px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: #0f2a5c; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease; z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- STICKY TOP -->
+    <div class="sticky-top-group" id="stickyTop">
+      <div class="ticker-bar">
+        <div class="ticker-badge">LIVE</div>
+        <div class="ticker-track-wrapper">
+          <div class="ticker-track">
+            <span class="ticker-item">New Year Offer: 20% Off on Every Item!</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-item">Serving Saharsa Since 1996 • Trusted IT Store</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-item">Laptops, Printers, Desktops &amp; Accessories</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-item">New Year Offer: 20% Off on Every Item!</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-item">Serving Saharsa Since 1996 • Trusted IT Store</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-item">Laptops, Printers, Desktops &amp; Accessories</span>
+            <span class="ticker-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <header class="logo-header">
+        <div class="brand-lockup" onclick="showHome()">
+          <img class="brand-logo-img" src="https://i.ibb.co/q3X8qgdX/file-00000000a58c92118ab19d0891b811f6.png" alt="Balajee Computers Logo">
+          <div class="brand-text-wrap">
+            <div class="brand-name">Balajee Computers</div>
+            <div class="brand-sub-row">
+              <span class="thin-black-line"></span>
+              <span class="brand-sub">Saharsa • Since 1996</span>
+              <span class="thin-black-line"></span>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn" aria-label="Menu" onclick="document.getElementById('footerSection').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </header>
+    </div>
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <main id="homeView" class="view-section active">
+      <section class="top-party-section reveal-on-load delay-1">
+        <div class="disco-lights-bar" aria-hidden="true">
+          <div class="disco-lights-group">
+            <div class="disco-unit l-pink"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-yellow"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-cyan"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-green"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+          </div>
+          <div class="disco-lights-group">
+            <div class="disco-unit l-pink"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-yellow"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-cyan"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-green"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+          </div>
+        </div>
+
+        <div class="flying-balloons-layer" aria-hidden="true">
+          <span class="fly-balloon fb1"></span><span class="fly-balloon fb2"></span>
+          <span class="fly-balloon fb3"></span><span class="fly-balloon fb4"></span>
+          <span class="fly-balloon fb5"></span><span class="fly-balloon fb6"></span>
+          <span class="fly-balloon fb7"></span>
+        </div>
+
+        <div class="party-content">
+          <div class="location-row">
+            <div class="location-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Dharamsala Road, Mahavir Chowk, Saharsa</span>
+            </div>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="homeSearchInput" placeholder="Search laptops, printers, accessories, mobiles..." onfocus="openCategoryPage('All')">
+          </div>
+        </div>
+      </section>
+
+      <!-- BALLOON LINE (RIGHT -> LEFT) -->
+      <div class="balloon-strip-bar reveal-on-load delay-2" aria-hidden="true">
+        <div class="balloon-track">
+          <div class="balloon-set">
+            <span class="t-balloon tb-red"></span><span class="t-balloon tb-blue"></span><span class="t-balloon tb-gold"></span>
+            <span class="t-balloon tb-pink"></span><span class="t-balloon tb-green"></span><span class="t-balloon tb-purple"></span>
+            <span class="t-balloon tb-red"></span><span class="t-balloon tb-blue"></span><span class="t-balloon tb-gold"></span>
+          </div>
+          <div class="balloon-set">
+            <span class="t-balloon tb-red"></span><span class="t-balloon tb-blue"></span><span class="t-balloon tb-gold"></span>
+            <span class="t-balloon tb-pink"></span><span class="t-balloon tb-green"></span><span class="t-balloon tb-purple"></span>
+            <span class="t-balloon tb-red"></span><span class="t-balloon tb-blue"></span><span class="t-balloon tb-gold"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES STRIP (Click opens dedicated Category Page) -->
+      <nav class="categories-strip gold-sweep-10s reveal-on-load delay-2" id="categoryStrip"></nav>
+
+      <!-- HERO BANNER -->
+      <section class="banner-section reveal-on-load delay-3">
+        <div class="gold-border-runner">
+          <div class="banner-viewport">
+            <div class="banner-slides" id="bannerSlides"></div>
+          </div>
+        </div>
+        <div class="banner-dots" id="bannerDots"></div>
+      </section>
+
+      <!-- TOP DEALS -->
+      <section class="highlight-section scroll-reveal">
+        <div class="gold-border-runner deals-runner">
+          <div class="highlight-card">
+            <div class="highlight-title">Top Deals at Balajee Computers</div>
+            <div class="highlight-scroll" id="topDealsScroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="deals-marquee-bar scroll-reveal" aria-hidden="true">
+        <div class="deals-marquee-track">
+          <span class="deals-marquee-item">★ All Products Mega Deals • Genuine Warranty at Saharsa</span>
+          <span class="deals-marquee-item">★ Laptops, Printers, Desktops &amp; Accessories</span>
+          <span class="deals-marquee-item">★ All Products Mega Deals • Genuine Warranty at Saharsa</span>
+          <span class="deals-marquee-item">★ Laptops, Printers, Desktops &amp; Accessories</span>
+        </div>
+      </div>
+
+      <!-- ALL PRODUCTS (MAX 15 ON HOME) -->
+      <section class="grid-section scroll-reveal" id="deals">
+        <div class="section-head">
+          <h2>All Products</h2>
+          <button class="view-all-btn" onclick="openCategoryPage('All')">View All →</button>
+        </div>
+        <div class="product-grid" id="allProductsHomeGrid"></div>
+      </section>
+
+      <!-- DYNAMIC AUTO-SCROLLING CATEGORY SECTIONS -->
+      <div id="categorySectionsWrap"></div>
+    </main>
+
+    <!-- ==================== VIEW 2: DEDICATED CATEGORY PAGE (Applies to ALL categories) ==================== -->
+    <section id="categoryPageView" class="view-section">
+      <div class="cat-hero-banner">
+        <div class="disco-lights-bar" aria-hidden="true">
+          <div class="disco-lights-group">
+            <div class="disco-unit l-pink"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-yellow"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-cyan"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-green"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+          </div>
+          <div class="disco-lights-group">
+            <div class="disco-unit l-pink"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-yellow"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-cyan"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+            <div class="disco-unit l-green"><div class="disco-bulb"></div><div class="disco-cone"></div></div>
+          </div>
+        </div>
+        <div class="flying-balloons-layer" aria-hidden="true">
+          <span class="fly-balloon fb1"></span><span class="fly-balloon fb2"></span>
+          <span class="fly-balloon fb3"></span><span class="fly-balloon fb4"></span>
+          <span class="fly-balloon fb5"></span><span class="fly-balloon fb6"></span>
+          <span class="fly-balloon fb7"></span>
+        </div>
+
+        <div class="cat-hero-content letter-reveal">
+          <div class="cat-breadcrumb">
+            <button onclick="showHome()">HOME</button>
+            <span>/</span>
+            <span id="catBreadcrumbName">PRINTERS</span>
+          </div>
+          <h1 class="cat-hero-title" id="catHeroTitle">Printers</h1>
+          <div class="cat-hero-line"></div>
+          <p class="cat-hero-sub" id="catHeroSub">Genuine models, warranty &amp; fast support in Saharsa</p>
+
+          <!-- 4 Highlights WITHOUT bg rectangle -->
+          <div class="cat-hero-meta">
+            <div class="cat-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Official Warranty</span>
+            </div>
+            <div class="cat-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Mahavir Chowk, Saharsa</span>
+            </div>
+            <div class="cat-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Best Price</span>
+            </div>
+            <div class="cat-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span>Discount Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar: Light-blue stylish heading + clean back arrow (no search bar, no bg rectangle) -->
+      <div class="cat-page-toolbar">
+        <h2 id="catExploreHeading" class="cat-page-explore-heading letter-reveal">Explore Printers</h2>
+        <button class="back-arrow-link" onclick="showHome()" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <section class="grid-section" style="padding-top:12px;">
+        <div class="product-grid" id="catPageGrid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 3: PRODUCT DETAIL PAGE ==================== -->
+    <section id="productDetailView" class="view-section">
+      <div class="balloon-strip-bar" aria-hidden="true">
+        <div class="balloon-track">
+          <div class="balloon-set">
+            <span class="t-balloon tb-red"></span><span class="t-balloon tb-blue"></span><span class="t-balloon tb-gold"></span>
+            <span class="t-balloon tb-pink"></span><span class="t-balloon tb-green"></span><span class="t-balloon tb-purple"></span>
+          </div>
+          <div class="balloon-set">
+            <span class="t-balloon tb-red"></span><span class="t-balloon tb-blue"></span><span class="t-balloon tb-gold"></span>
+            <span class="t-balloon tb-pink"></span><span class="t-balloon tb-green"></span><span class="t-balloon tb-purple"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-wrap">
+        <div class="pdp-back-bar">
+          <button class="back-arrow-link" onclick="showHome()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back to Store</span>
+          </button>
+        </div>
+        <div id="pdpContent"></div>
+      </div>
+
+      <section class="grid-section scroll-reveal" style="padding-top:14px;">
+        <div class="section-head">
+          <h2>Suggested Products</h2>
+        </div>
+        <div class="product-grid" id="suggestedGrid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 4: STANDALONE ADMIN LOGIN ==================== -->
+    <section id="adminLoginView" class="view-section">
+      <div class="login-view-bg">
+        <img class="login-logo" src="https://i.ibb.co/q3X8qgdX/file-00000000a58c92118ab19d0891b811f6.png" alt="Balajee Computers">
+        <div class="login-brand">BALAJEE COMPUTERS</div>
+        <div class="login-sub-line">
+          <span class="bar"></span><span class="txt">Saharsa</span><span class="bar"></span>
+        </div>
+
+        <div class="login-kicker">Dashboard</div>
+        <div class="login-heading">Welcome back</div>
+        <div class="login-desc">Log in to manage products, categories &amp; slider.</div>
+
+        <div class="login-form">
+          <div class="login-error" id="loginError">Invalid Admin ID or Password.</div>
+          <label class="login-label">Admin ID <span>*</span></label>
+          <div class="login-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="text" id="adminIdInput" placeholder="Enter Admin ID">
+          </div>
+
+          <label class="login-label">Password <span>*</span></label>
+          <div class="login-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="adminPassInput" placeholder="Enter Password">
+            <button type="button" class="eye-toggle-btn" id="eyeToggleBtn" onclick="toggleAdminPassword()" aria-label="Show password">
+              <svg id="eyeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <button class="login-submit-btn" onclick="attemptAdminLogin()">Log in</button>
+        </div>
+
+        <button class="login-back-link" onclick="showHome()">← Back to website</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: FIREBASE ADMIN PANEL ==================== -->
+    <section id="adminPanelView" class="view-section">
+      <div class="admin-panel">
+        <div class="admin-topbar">
+          <h2>Balajee Admin Panel</h2>
+          <button class="admin-logout-btn" onclick="logoutAdmin()">Logout</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Top Hero Slider (Max 3 Slides)</h3>
+          <div id="adminSliderEditor"></div>
+          <button class="admin-save-btn" onclick="saveHeroSlidesToFirebase()">Save 3 Slider Banners</button>
+        </div>
+
+        <div class="admin-card">
+          <h3 id="prodFormTitle">Add New Product</h3>
+          <input type="hidden" id="editProdKey">
+          <div class="admin-field">
+            <label>Product Category</label>
+            <select id="prodCatSelect" onchange="toggleModelField()"></select>
+          </div>
+          <div class="admin-field" id="modelNumberGroup">
+            <label>Model Number</label>
+            <input type="text" id="prodModelInput" placeholder="e.g. HP 15-fd0006TU / Epson L3250">
+          </div>
+          <div class="admin-field">
+            <label>Product Name</label>
+            <input type="text" id="prodNameInput" placeholder="Enter product name">
+          </div>
+          <div class="admin-field">
+            <label>Price (₹)</label>
+            <input type="number" id="prodPriceInput" placeholder="e.g. 38999">
+          </div>
+          <div class="admin-field">
+            <label>Discount (e.g. 20%)</label>
+            <input type="text" id="prodDiscountInput" placeholder="e.g. 20%">
+          </div>
+          <div class="admin-field">
+            <label>Functions / Features</label>
+            <textarea id="prodFuncInput" rows="3" placeholder="Write key functions and specifications..."></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Choose Photo (File)</label>
+            <input type="file" id="prodFileInput" accept="image/*">
+          </div>
+          <button class="admin-save-btn" onclick="saveProductToFirebase()">Save Product to Firebase</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Manage Categories</h3>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" id="newCatInput" placeholder="New category name (e.g. Mobiles)" style="flex:1; border:1.5px solid #cbd5e1; border-radius:9px; padding:8px 10px; font-size:13px;">
+            <button class="btn-edit" style="padding:8px 14px;" onclick="addCategoryToFirebase()">Add</button>
+          </div>
+          <div id="adminCatList"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Manage Products</h3>
+          <div id="adminProdList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED FOOTER -->
+    <footer class="site-footer" id="footerSection">
+      <div class="footer-brand">
+        <img class="footer-logo-circle" src="https://i.ibb.co/q3X8qgdX/file-00000000a58c92118ab19d0891b811f6.png" alt="Balajee Computers">
+        <div>
+          <div class="footer-brand-name">Balajee Computers</div>
+          <div class="footer-brand-sub-row">
+            <span class="footer-thin-line"></span>
+            <span class="footer-brand-sub">Since 1996</span>
+            <span class="footer-thin-line"></span>
+          </div>
+        </div>
+      </div>
+      <p class="footer-desc">
+        Trusted store for laptops, desktops, printers, mobiles, and computer accessories at Dharamsala Road, Mahavir Chowk, Saharsa since 1996.
+      </p>
+      <div class="social-row">
+        <a href="https://www.facebook.com/share/1Dcbs2viee/" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/computersbalajee?jplx=ZTVkZjZuNWppZTM" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+      <div class="footer-heading">Pages</div>
+      <ul class="footer-links-list">
+        <li><a href="https://balajeecomputers.shop/index.html" onclick="event.preventDefault(); showHome();">Home</a></li>
+        <li><a href="https://balajeecomputers.shop/printers.html" onclick="event.preventDefault(); openCategoryPage('Printers');">Printers</a></li>
+        <li><a href="https://balajeecomputers.shop/computer-accessories.html" onclick="event.preventDefault(); openCategoryPage('Computer Accessories');">Computer Accessories</a></li>
+        <li><a href="https://balajeecomputers.shop/laptop.html" onclick="event.preventDefault(); openCategoryPage('Laptop');">Laptop</a></li>
+        <li><a href="https://balajeecomputers.shop/desktop.html" onclick="event.preventDefault(); openCategoryPage('Desktop');">Desktop</a></li>
+        <li><a href="https://balajeecomputers.shop/mobiles.html" onclick="event.preventDefault(); openCategoryPage('Mobiles');">Mobiles</a></li>
+      </ul>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-contact-list">
+        <li class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Dharamsala Road, Mahavir Chowk,<br>Saharsa, Bihar 852201</span>
+        </li>
+        <li class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:9570420101">+91 95704 20101</a>
+        </li>
+        <li class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:balajeecomputers31@gmail.com">balajeecomputers31@gmail.com</a>
+        </li>
+        <li class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <a href="https://wa.me/919431068692" target="_blank" rel="noopener">WhatsApp: +91 94310 68692</a>
+        </li>
+      </ul>
+      <div class="footer-divider"></div>
+      <div class="admin-login-pill-wrap">
+        <button class="admin-login-pill" onclick="openAdminLogin()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          Admin Login
+        </button>
+      </div>
+      <div class="footer-copy">
+        © 2027 Balajee Computers, Saharsa. All rights reserved.<br>Serving Since 1996
+        <div class="narrow-credit">Designed &amp; Developed by <a href="https://narrowofficial.com" target="_blank" rel="noopener">Narrow</a></div>
+      </div>
+    </footer>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav-rect" id="bottomNav">
+      <button class="nav-tab active" onclick="showHome()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-tab" onclick="showToast('Items in cart: ' + cartCount)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-tab" onclick="openCategoryPage('All')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Category</span>
+      </button>
+      <a class="nav-tab" href="https://wa.me/919431068692" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCSbJRtVndvTirpVycXydN8gIuuDg7d_u4",
+      authDomain: "balajee-computers.firebaseapp.com",
+      projectId: "balajee-computers",
+      storageBucket: "balajee-computers.firebasestorage.app",
+      messagingSenderId: "886500497269",
+      appId: "1:886500497269:web:299a37b94368492543253c",
+      measurementId: "G-B2YY94Q3Z0"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const ADMIN_ID = "Balajee 1996";
+    const ADMIN_PASS = "Balajee Computers";
+
+    const CATEGORY_META = {
+      "All": { label: "All Products", sub: "Complete IT & mobile catalog, genuine warranty & fast support in Saharsa" },
+      "Printers": { label: "Printers", sub: "Ink tank, laser & all-in-one printers with genuine warranty" },
+      "Laptop": { label: "Laptop", sub: "HP, Dell, Lenovo & business laptops for work and study" },
+      "Desktop": { label: "Desktop", sub: "Office & home desktop setups with reliable performance" },
+      "Computer Accessories": { label: "Computer Accessories", sub: "Keyboards, mice, cables, SSDs & everyday essentials" },
+      "Mobiles": { label: "Mobiles", sub: "Latest smartphones, official warranty & best deals in Saharsa" }
+    };
+
+    const DEFAULT_SLIDES = [
+      { badge: "Since 1996", title: "Laptops & PCs<br>Best Deals", sub: "HP, Dell & Lenovo", cta: "Shop Now", cat: "Laptop", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&q=80" },
+      { badge: "Best Seller", title: "Printers & Ink<br>From ₹3,999*", sub: "Epson, Canon & HP", cta: "Explore", cat: "Printers", img: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=400&q=80" },
+      { badge: "Combo Offer", title: "Desktop Setups<br>Special Price", sub: "With Keyboard & Mouse", cta: "Grab Deal", cat: "Desktop", img: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=400&q=80" }
+    ];
+
+    const DEFAULT_CATS = ["Laptop", "Printers", "Computer Accessories", "Desktop", "Mobiles"];
+    const FALLBACK_PRODUCTS = [
+      { key: "d1", name: "HP 15s Core i5 12th Gen Laptop", model: "HP 15-fd0006TU", cat: "Laptop", price: 38999, discount: "20%", functions: "Intel Core i5 12th Gen\n8GB RAM / 512GB NVMe SSD\nWindows 11 + MS Office", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&q=80" },
+      { key: "d2", name: "All-in-One WiFi Ink Tank Printer", model: "Epson L3250", cat: "Printers", price: 10499, discount: "20%", functions: "Print, Scan, Copy\nWiFi Direct Support\nLow-cost Ink Tank System", img: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=400&q=80" },
+      { key: "d3", name: "Complete Desktop PC Setup 22\"", model: "BC-DT22", cat: "Desktop", price: 24500, discount: "20%", functions: "22-inch LED Monitor\nCore i5 CPU, 8GB RAM, 512GB SSD\nKeyboard & Mouse Included", img: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=400&q=80" }
+    ];
+
+    let heroSlidesData = DEFAULT_SLIDES.map(s => ({ ...s }));
+    let categories = [...DEFAULT_CATS];
+    let products = [...FALLBACK_PRODUCTS];
+    let activeCategoryPage = "All";
+    let cartCount = 0;
+    let currentSlide = 0;
+
+    db.ref("heroSlides").on("value", snap => {
+      const val = snap.val();
+      if (Array.isArray(val) && val.length) {
+        heroSlidesData = [0, 1, 2].map(i => ({ ...DEFAULT_SLIDES[i], ...(val[i] || {}) }));
+      } else if (val && typeof val === "object") {
+        heroSlidesData = [0, 1, 2].map(i => ({ ...DEFAULT_SLIDES[i], ...(val[i] || {}) }));
+      } else {
+        heroSlidesData = DEFAULT_SLIDES.map(s => ({ ...s }));
+      }
+      renderHeroSlider();
+      renderAdminSliderEditor();
+    });
+
+    db.ref("categories").on("value", snap => {
+      const val = snap.val();
+      if (val) {
+        categories = Object.values(val).filter(Boolean);
+      } else {
+        categories = [...DEFAULT_CATS];
+      }
+      renderCategoryStrip();
+      renderHomeCategorySections();
+      renderAdminCategories();
+    });
+
+    db.ref("products").on("value", snap => {
+      const val = snap.val();
+      if (val) {
+        products = Object.entries(val).map(([key, obj]) => ({ key, ...obj }));
+      } else {
+        products = [...FALLBACK_PRODUCTS];
+      }
+      renderTopDeals();
+      renderAllProductsHome();
+      renderHomeCategorySections();
+      renderAdminProducts();
+      if (document.getElementById("categoryPageView").classList.contains("active")) {
+        renderCategoryPageGrid();
+      }
+    });
+
+    function renderHeroSlider() {
+      const slideClasses = ["slide-1", "slide-2", "slide-3"];
+      const slidesEl = document.getElementById("bannerSlides");
+      const dotsEl = document.getElementById("bannerDots");
+      slidesEl.innerHTML = heroSlidesData.slice(0, 3).map((s, i) => `
+        <div class="banner-slide ${slideClasses[i] || 'slide-1'}">
+          <div class="slide-text">
+            <span class="slide-badge">${s.badge || 'Since 1996'}</span>
+            <div class="slide-title">${s.title || 'Best Deals'}</div>
+            <div class="slide-sub">${s.sub || ''}</div>
+            <button class="slide-cta" onclick="openCategoryPage('${(s.cat || 'All').replace(/'/g, "\\'")}')">${s.cta || 'Shop Now'}</button>
+          </div>
+          ${s.img ? `<img class="slide-img" src="${s.img}" alt="Banner ${i + 1}">` : ""}
+        </div>`).join("");
+
+      dotsEl.innerHTML = heroSlidesData.slice(0, 3).map((_, i) => `<span class="dot ${i === currentSlide ? 'active' : ''}"></span>`).join("");
+      slidesEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 3;
+      const slidesEl = document.getElementById("bannerSlides");
+      const dots = document.querySelectorAll("#bannerDots .dot");
+      if (slidesEl) slidesEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+    }, 3500);
+
+    function getCatIconSvg(cat) {
+      const c = (cat || "").toLowerCase();
+      if (c.includes("print")) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`;
+      if (c.includes("laptop")) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
+      if (c.includes("desktop")) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+      if (c.includes("mobile")) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+      if (c.includes("all")) return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>`;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 16h10"/></svg>`;
+    }
+
+    function renderCategoryStrip() {
+      const strip = document.getElementById("categoryStrip");
+      const allCats = ["All", ...categories];
+      const groupHtml = allCats.map(cat => {
+        const label = cat === "All" ? "For You" : (cat === "Computer Accessories" ? "Accessories" : cat);
+        const isActive = cat === activeCategoryPage;
+        return `
+          <div class="cat-item ${isActive ? 'active' : ''}" onclick="openCategoryPage('${cat.replace(/'/g, "\\'")}')">
+            <div class="cat-icon-box">${getCatIconSvg(cat)}</div>
+            <span class="cat-label">${label}</span>
+          </div>`;
+      }).join("");
+      strip.innerHTML = `<div class="categories-group">${groupHtml}</div><div class="categories-group" aria-hidden="true">${groupHtml}</div>`;
+    }
+
+    function attachAutoScroll(el, idleMs) {
+      let running = true;
+      let timer = null;
+      const pause = () => {
+        running = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => { running = true; }, idleMs);
+      };
+      el.addEventListener("touchstart", pause, { passive: true });
+      el.addEventListener("touchmove", pause, { passive: true });
+      el.addEventListener("mousedown", pause);
+      el.addEventListener("wheel", pause, { passive: true });
+
+      function step() {
+        if (running && el.scrollWidth > el.clientWidth) {
+          el.scrollLeft -= 0.7;
+          if (el.scrollLeft <= 1) el.scrollLeft = el.scrollWidth / 2;
+        }
+        requestAnimationFrame(step);
+      }
+      setTimeout(() => {
+        if (el.scrollLeft === 0) el.scrollLeft = el.scrollWidth / 2;
+        requestAnimationFrame(step);
+      }, 250);
+    }
+
+    const catStrip = document.getElementById("categoryStrip");
+    attachAutoScroll(catStrip, 6000);
+
+    setTimeout(() => {
+      catStrip.classList.remove("gold-sweep-10s");
+      catStrip.classList.add("gold-sweep-done");
+    }, 10000);
+
+    function cardHtml(p, idx = 0) {
+      return `
+        <div class="prod-card scroll-reveal" style="transition-delay:${(idx % 2) * 0.08}s" onclick="openProductDetail('${p.key}')">
+          <div class="prod-img-box">
+            <img src="${p.img || 'https://via.placeholder.com/400'}" alt="${p.name}" loading="lazy">
+          </div>
+          <div class="prod-body">
+            <div class="prod-cat bubble-text" style="animation-delay:${idx * 0.2}s">${p.cat}</div>
+            <div class="prod-title bubble-text" style="animation-delay:${idx * 0.25}s">${p.name}</div>
+            <div class="price-row">
+              <span class="price-now bubble-text" style="animation-delay:${idx * 0.15}s">₹${Number(p.price).toLocaleString('en-IN')}</span>
+              ${p.discount ? `<span class="price-old">-${p.discount}</span>` : ""}
+            </div>
+            <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart('${p.name.replace(/'/g, "\\'")}')">Add to Cart</button>
+          </div>
+        </div>`;
+    }
+
+    function renderTopDeals() {
+      document.getElementById("topDealsScroll").innerHTML = products.slice(0, 6).map(p => `
+        <div class="mini-prod-card" onclick="openProductDetail('${p.key}')">
+          <div class="mini-prod-img-wrap">
+            ${p.discount ? `<span class="discount-tag">↓ ${p.discount}</span>` : ""}
+            <img src="${p.img || 'https://via.placeholder.com/300'}" alt="${p.name}">
+          </div>
+          <div class="mini-prod-info">
+            <div class="mini-prod-name">${p.name}</div>
+            <div class="mini-prod-price">₹${Number(p.price).toLocaleString('en-IN')}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderAllProductsHome() {
+      const homeList = products.slice(0, 15);
+      document.getElementById("allProductsHomeGrid").innerHTML = homeList.map((p, i) => cardHtml(p, i)).join("");
+      observeReveals();
+    }
+
+    function renderHomeCategorySections() {
+      const wrap = document.getElementById("categorySectionsWrap");
+      wrap.innerHTML = "";
+      categories.forEach(cat => {
+        const list = products.filter(p => p.cat === cat);
+        if (!list.length) return;
+        const sec = document.createElement("section");
+        sec.className = "grid-section scroll-reveal";
+        const rowId = "autoRow_" + cat.replace(/\W+/g, "_");
+        const doubled = list.length >= 2 ? [...list, ...list] : list;
+        sec.innerHTML = `
+          <div class="section-head">
+            <h2>${cat}</h2>
+            <button class="view-all-btn" onclick="openCategoryPage('${cat.replace(/'/g, "\\'")}')">View All →</button>
+          </div>
+          <div class="auto-cat-row" id="${rowId}">
+            ${doubled.map((p, i) => cardHtml(p, i)).join("")}
+          </div>`;
+        wrap.appendChild(sec);
+        const rowEl = document.getElementById(rowId);
+        if (rowEl && list.length >= 2) attachAutoScroll(rowEl, 5000);
+      });
+      observeReveals();
+    }
+
+    let revealObserver;
+    function observeReveals() {
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+      }
+      document.querySelectorAll(".scroll-reveal:not(.revealed)").forEach(el => revealObserver.observe(el));
+    }
+
+    function switchView(id, standalone = false) {
+      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.getElementById("stickyTop").classList.toggle("hide-chrome", standalone);
+      document.getElementById("footerSection").classList.toggle("hide-chrome", standalone);
+      document.getElementById("bottomNav").classList.toggle("hide-chrome", standalone);
+      document.getElementById("appShell").classList.toggle("standalone-mode", standalone);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setTimeout(observeReveals, 80);
+    }
+
+    function showHome() {
+      activeCategoryPage = "All";
+      renderCategoryStrip();
+      switchView("homeView", false);
+    }
+
+    function openCategoryPage(cat) {
+      activeCategoryPage = cat || "All";
+      const meta = CATEGORY_META[activeCategoryPage] || {
+        label: activeCategoryPage,
+        sub: `Genuine ${activeCategoryPage} collection, warranty & support in Saharsa`
+      };
+      document.getElementById("catBreadcrumbName").textContent = meta.label.toUpperCase();
+      document.getElementById("catHeroTitle").textContent = meta.label;
+      document.getElementById("catHeroSub").textContent = meta.sub;
+      document.getElementById("catExploreHeading").textContent = `Explore ${meta.label}`;
+      renderCategoryStrip();
+      renderCategoryPageGrid();
+      switchView("categoryPageView", false);
+    }
+
+    function renderCategoryPageGrid() {
+      const list = products.filter(p => {
+        if (activeCategoryPage === "All") return true;
+        const pCat = (p.cat || "").toLowerCase();
+        const aCat = activeCategoryPage.toLowerCase();
+        return pCat === aCat || (aCat === "mobiles" && pCat.includes("mobile"));
+      });
+      document.getElementById("catPageGrid").innerHTML = list.length
+        ? list.map((p, i) => cardHtml(p, i)).join("")
+        : `<div class="cat-empty-box">No products right now</div>`;
+      observeReveals();
+    }
+
+    // PDP
+    function openProductDetail(key) {
+      const p = products.find(x => x.key === key);
+      if (!p) return;
+      const waMsg = encodeURIComponent(`Hello Balajee Computers, I want to order: ${p.name}${p.model ? ' (Model: ' + p.model + ')' : ''} - ₹${p.price}`);
+      document.getElementById("pdpContent").innerHTML = `
+        <div class="pdp-img-stage">
+          <img src="${p.img || 'https://via.placeholder.com/500'}" alt="${p.name}">
+        </div>
+        <div class="pdp-info letter-reveal">
+          <div class="pdp-cat-stylish bubble-text">${p.cat}</div>
+          <div class="pdp-black-line"></div>
+          <div class="pdp-title bubble-text">${p.name}</div>
+          ${p.model ? `<div class="pdp-model">${p.model}</div>` : ""}
+
+          <div class="pdp-functions-direct">
+            <h3>Functions</h3>
+            <p>${p.functions || "Genuine product with official warranty at Balajee Computers, Saharsa."}</p>
+          </div>
+
+          <div class="pdp-price-row">
+            <span class="pdp-price-now bubble-text">₹${Number(p.price).toLocaleString('en-IN')}</span>
+            ${p.discount ? `<span class="pdp-disc-pill">${p.discount} OFF</span>` : ""}
+          </div>
+
+          <div class="pdp-actions">
+            <button class="pdp-btn-yellow" onclick="addToCart('${p.name.replace(/'/g, "\\'")}')">Add to Cart</button>
+            <a class="pdp-btn-yellow" href="https://wa.me/919431068692?text=${waMsg}" target="_blank" rel="noopener">Order on WhatsApp</a>
+          </div>
+        </div>`;
+
+      const suggested = products.filter(x => x.key !== key).slice(0, 4);
+      document.getElementById("suggestedGrid").innerHTML = suggested.length
+        ? suggested.map((x, i) => cardHtml(x, i)).join("")
+        : `<div class="cat-empty-box">No products right now</div>`;
+
+      switchView("productDetailView", false);
+    }
+
+    // Admin Login
+    function openAdminLogin() {
+      document.getElementById("loginError").style.display = "none";
+      switchView("adminLoginView", true);
+    }
+
+    function toggleAdminPassword() {
+      const input = document.getElementById("adminPassInput");
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      document.getElementById("eyeIconSvg").innerHTML = isHidden
+        ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>`
+        : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    }
+
+    function attemptAdminLogin() {
+      const id = document.getElementById("adminIdInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (id === ADMIN_ID && pass === ADMIN_PASS) {
+        switchView("adminPanelView", true);
+        renderAdminSliderEditor();
+        renderAdminCategories();
+        renderAdminProducts();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById("adminIdInput").value = "";
+      document.getElementById("adminPassInput").value = "";
+      showHome();
+    }
+
+    // Admin Slider Editor (Max 3 slides)
+    function renderAdminSliderEditor() {
+      const wrap = document.getElementById("adminSliderEditor");
+      if (!wrap) return;
+      wrap.innerHTML = [0, 1, 2].map(i => {
+        const s = heroSlidesData[i] || DEFAULT_SLIDES[i];
+        return `
+          <div class="slide-slot-box">
+            <div class="slide-slot-head">
+              <span>Slide ${i + 1}</span>
+              <button type="button" class="btn-del" onclick="removeHeroSlideImage(${i})">Remove Image</button>
+            </div>
+            <img class="slide-slot-preview" id="slidePreview_${i}" src="${s.img || 'https://via.placeholder.com/400x120?text=No+Image'}" alt="Slide ${i + 1}">
+            <div class="admin-field">
+              <label>Upload New Image</label>
+              <input type="file" accept="image/*" onchange="handleHeroSlideFile(${i}, this)">
+            </div>
+            <div class="admin-field">
+              <label>Badge</label>
+              <input type="text" id="slideBadge_${i}" value="${(s.badge || '').replace(/"/g, '&quot;')}">
+            </div>
+            <div class="admin-field">
+              <label>Title (HTML allowed)</label>
+              <input type="text" id="slideTitle_${i}" value="${(s.title || '').replace(/"/g, '&quot;')}">
+            </div>
+            <div class="admin-field">
+              <label>Subtitle</label>
+              <input type="text" id="slideSub_${i}" value="${(s.sub || '').replace(/"/g, '&quot;')}">
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function handleHeroSlideFile(index, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const base64 = await compressImageToBase64(file);
+      heroSlidesData[index].img = base64;
+      document.getElementById(`slidePreview_${index}`).src = base64;
+      showToast(`Slide ${index + 1} image ready`);
+    }
+
+    function removeHeroSlideImage(index) {
+      heroSlidesData[index].img = "";
+      document.getElementById(`slidePreview_${index}`).src = "https://via.placeholder.com/400x120?text=No+Image";
+      showToast(`Slide ${index + 1} image removed`);
+    }
+
+    async function saveHeroSlidesToFirebase() {
+      const updated = [0, 1, 2].map(i => ({
+        badge: (document.getElementById(`slideBadge_${i}`).value || "").trim(),
+        title: (document.getElementById(`slideTitle_${i}`).value || "").trim(),
+        sub: (document.getElementById(`slideSub_${i}`).value || "").trim(),
+        cta: heroSlidesData[i]?.cta || "Shop Now",
+        cat: heroSlidesData[i]?.cat || "All",
+        img: heroSlidesData[i]?.img || ""
+      }));
+      heroSlidesData = updated;
+      await db.ref("heroSlides").set(updated);
+      renderHeroSlider();
+      showToast("3 Slider banners saved!");
+    }
+
+    function toggleModelField() {
+      const cat = (document.getElementById("prodCatSelect").value || "").toLowerCase();
+      document.getElementById("modelNumberGroup").style.display = cat.includes("accessor") ? "none" : "block";
+    }
+
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, 550 / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveProductToFirebase() {
+      const editKey = document.getElementById("editProdKey").value;
+      const cat = document.getElementById("prodCatSelect").value;
+      const model = cat.toLowerCase().includes("accessor") ? "" : document.getElementById("prodModelInput").value.trim();
+      const name = document.getElementById("prodNameInput").value.trim();
+      const price = Number(document.getElementById("prodPriceInput").value || 0);
+      const discount = document.getElementById("prodDiscountInput").value.trim();
+      const functions = document.getElementById("prodFuncInput").value.trim();
+      const file = document.getElementById("prodFileInput").files[0];
+
+      if (!name || !price) { showToast("Enter product name & price"); return; }
+
+      let img = "";
+      if (file) img = await compressImageToBase64(file);
+      else if (editKey) {
+        const ex = products.find(p => p.key === editKey);
+        img = ex ? ex.img : "";
+      }
+
+      const data = { cat, model, name, price, discount, functions, img };
+      if (editKey) {
+        await db.ref("products/" + editKey).update(data);
+        showToast("Product updated!");
+      } else {
+        await db.ref("products").push(data);
+        showToast("Product added!");
+      }
+
+      document.getElementById("editProdKey").value = "";
+      document.getElementById("prodFormTitle").textContent = "Add New Product";
+      document.getElementById("prodModelInput").value = "";
+      document.getElementById("prodNameInput").value = "";
+      document.getElementById("prodPriceInput").value = "";
+      document.getElementById("prodDiscountInput").value = "";
+      document.getElementById("prodFuncInput").value = "";
+      document.getElementById("prodFileInput").value = "";
+    }
+
+    function editProduct(key) {
+      const p = products.find(x => x.key === key);
+      if (!p) return;
+      document.getElementById("editProdKey").value = key;
+      document.getElementById("prodFormTitle").textContent = "Edit Product";
+      document.getElementById("prodCatSelect").value = p.cat;
+      toggleModelField();
+      document.getElementById("prodModelInput").value = p.model || "";
+      document.getElementById("prodNameInput").value = p.name || "";
+      document.getElementById("prodPriceInput").value = p.price || "";
+      document.getElementById("prodDiscountInput").value = p.discount || "";
+      document.getElementById("prodFuncInput").value = p.functions || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteProduct(key) {
+      if (!confirm("Delete this product?")) return;
+      await db.ref("products/" + key).remove();
+      showToast("Product deleted");
+    }
+
+    function renderAdminProducts() {
+      const wrap = document.getElementById("adminProdList");
+      if (!wrap) return;
+      wrap.innerHTML = products.map(p => `
+        <div class="admin-row-item">
+          <div class="admin-item-info">
+            <img class="admin-item-thumb" src="${p.img || 'https://via.placeholder.com/80'}" alt="">
+            <div style="min-width:0;">
+              <div class="admin-item-name">${p.name}</div>
+              <div class="admin-item-sub">${p.cat} • ₹${Number(p.price).toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+          <div class="admin-mini-btns">
+            <button class="btn-edit" onclick="editProduct('${p.key}')">Edit</button>
+            <button class="btn-del" onclick="deleteProduct('${p.key}')">Del</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderAdminCategories() {
+      const sel = document.getElementById("prodCatSelect");
+      if (sel) {
+        sel.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join("");
+        toggleModelField();
+      }
+      const list = document.getElementById("adminCatList");
+      if (!list) return;
+      list.innerHTML = categories.map((c, idx) => `
+        <div class="admin-row-item">
+          <div class="admin-item-name">${c}</div>
+          <div class="admin-mini-btns">
+            <button class="btn-edit" onclick="renameCategory(${idx})">Edit</button>
+            <button class="btn-del" onclick="deleteCategory(${idx})">Del</button>
+          </div>
+        </div>`).join("");
+    }
+
+    async function addCategoryToFirebase() {
+      const name = document.getElementById("newCatInput").value.trim();
+      if (!name) return;
+      if (categories.includes(name)) return;
+      categories.push(name);
+      await db.ref("categories").set(categories);
+      document.getElementById("newCatInput").value = "";
+      showToast("Category added");
+    }
+
+    async function renameCategory(idx) {
+      const oldName = categories[idx];
+      const newName = prompt("Rename category:", oldName);
+      if (!newName || !newName.trim() || newName === oldName) return;
+      categories[idx] = newName.trim();
+      await db.ref("categories").set(categories);
+      showToast("Category updated");
+    }
+
+    async function deleteCategory(idx) {
+      const name = categories[idx];
+      if (!confirm(`Delete category "${name}" and its products?`)) return;
+      categories.splice(idx, 1);
+      await db.ref("categories").set(categories);
+      products.filter(p => p.cat === name).forEach(p => db.ref("products/" + p.key).remove());
+      showToast("Category deleted");
+    }
+
+    function addToCart(name) {
+      cartCount++;
+      document.getElementById("cartBadge").textContent = cartCount;
+      showToast(`Added "${name}" to cart`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    renderHeroSlider();
+    renderCategoryStrip();
+    renderTopDeals();
+    renderAllProductsHome();
+    renderHomeCategorySections();
+    renderAdminSliderEditor();
+    renderAdminCategories();
+    renderAdminProducts();
+    observeReveals();
+  </script>
+</body>
+</html>
